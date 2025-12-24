@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторна 10</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1 { color: #333; }
+        .student-info { color: darkblue; font-style: italic; font-size: 1.2em; margin-bottom: 30px; }
+        h2 { background-color: #f2f2f2; padding: 10px; border-left: 5px solid #007bff; margin-top: 30px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #4CAF50; color: white; font-weight: bold; border-bottom: 2px solid #000; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        tr:hover { background-color: #f1f1f1; }
+    </style>
+</head>
+<body>
+
+    <h1>Лабораторна робота №10</h1>
+    <p class="student-info">Виконав: Бандик Антон Євгенійович, Група: КІБ-22015б</p>
+
+    <h2>1. Departments (Відділи)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Dept Name</th>
+                <th>Phone</th>
+                <th>Room Number</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for d in departments %}
+            <tr>
+                <td>{{ d.dept_id }}</td>
+                <td>{{ d.dept_name }}</td>
+                <td>{{ d.phone }}</td>
+                <td>{{ d.room_number }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>2. Positions (Посади)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Base Salary</th>
+                <th>Bonus (%)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in positions %}
+            <tr>
+                <td>{{ p.pos_id }}</td>
+                <td>{{ p.pos_title }}</td>
+                <td>{{ p.base_salary }}</td>
+                <td>{{ p.bonus_percent }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>3. Projects (Проєкти)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Project Name</th>
+                <th>Deadline</th>
+                <th>Budget</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for pr in projects %}
+            <tr>
+                <td>{{ pr.project_id }}</td>
+                <td>{{ pr.project_name }}</td>
+                <td>{{ pr.deadline }}</td>
+                <td>{{ pr.budget }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>4. Employees (Співробітники)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Lastname</th>
+                <th>Firstname</th>
+                <th>Middlename</th> <th>Address</th>    <th>Phone</th>
+                <th>Education</th>  <th>Department</th>
+                <th>Position</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for e in employees %}
+            <tr>
+                <td>{{ e.emp_id }}</td>
+                <td>{{ e.lastname }}</td>
+                <td>{{ e.firstname }}</td>
+                <td>{{ e.middlename }}</td> <td>{{ e.address }}</td>    <td>{{ e.phone }}</td>
+                <td>{{ e.education }}</td>  <td>{{ e.dept }}</td> 
+                <td>{{ e.pos }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+     <h2>5. Project Execution (Виконання проєктів)</h2>
+     <table>
+         <thead>
+             <tr>
+                 <th>ID</th>
+                 <th>Project</th>
+                 <th>Department</th>
+                 <th>Start Date</th>
+             </tr>
+         </thead>
+         <tbody>
+             {% for ex in executions %}
+             <tr>
+                 <td>{{ ex.exec_id }}</td>
+                 <td>{{ ex.project }}</td>
+                 <td>{{ ex.dept }}</td>
+                 <td>{{ ex.start_date }}</td>
+             </tr>
+             {% endfor %}
+         </tbody>
+     </table>
+
+</body>
+</html>
